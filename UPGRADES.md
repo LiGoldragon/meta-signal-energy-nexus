@@ -1,5 +1,15 @@
 # Upgrades
 
+## 0.9.0 — Signal 11.2 and the released ordinary Energy contract
+
+Pins Signal 11.2 (`4f5cbb9322ecae7a8821439179e778d495d7804a`),
+ordinary signal-energy-nexus 0.8.1
+(`cc761e7830c8998b98550aac7345b47be2f406f6`) and, for the existing fixture
+dev edge, ordinary signal-flow 0.74.0
+(`6932471e69f06cf2f8f27b3d09e80ac67feb396f`). The authored meta Ethos,
+generated Rust, public API, fixtures, archive bytes and contract digest are
+unchanged from 0.7.1; this is a package and dependency compatibility release.
+
 ## 0.7.1 — signal-energy-nexus 0.8.0
 
 Pins signal-energy-nexus 0.8.0 (`87f3c38`), whose `Read` carries `TurnEndSubscription`. No type this contract names changes, so its own wire and digest are unchanged; the pin moves so one package links one signal-energy-nexus.
