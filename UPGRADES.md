@@ -1,8 +1,8 @@
 # Upgrades
 
-## 0.7.3 — signal-energy-nexus 0.9.0
+## 0.7.4 — 0.7.3 is held off main
 
-Pins signal-energy-nexus 0.9.0 (`9fa38f1`), whose `Changed` is pushed on every new reading. No type this contract names changes, so its own wire and digest are unchanged; the pin moves so one package links one signal-energy-nexus.
+0.7.3, the pin of signal-energy-nexus 0.9.0 (guuc 234), waits on his review on the branch `guuc-held-08ec3a`, and main takes it back: this contract is 0.7.2's, pinning signal-energy-nexus 0.8.1 (`3ff43e1`), under a new number. If 234 goes ahead, the branch is folded back.
 
 ## 0.7.2 — signal-energy-nexus 0.8.1, on Flow's in-tree contract
 
