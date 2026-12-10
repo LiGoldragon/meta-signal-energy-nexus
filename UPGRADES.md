@@ -1,5 +1,9 @@
 # Upgrades
 
+## 0.7.3 — signal-energy-nexus 0.9.0
+
+Pins signal-energy-nexus 0.9.0 (`9fa38f1`), whose `Changed` is pushed on every new reading. No type this contract names changes, so its own wire and digest are unchanged; the pin moves so one package links one signal-energy-nexus.
+
 ## 0.7.2 — signal-energy-nexus 0.8.1, on Flow's in-tree contract
 
 Pins signal-energy-nexus 0.8.1 (`3ff43e1`), whose reminder `Address` is the Flow Nexus's in-tree signal-flow 0.90.0 (`flow` at `19f2332`, Flow 0.97.1 to 0.97.3), and takes Flow's signal 11.2.1 (`da03529`), datom-codec 0.35.0 (`8c83c8e`) and protos `88d3cdb` by the rev strings Flow writes, so one of each stands in a graph that holds both. The test-only signal-flow is the same in-tree crate. No type this contract names changes: its wire fixtures and its digest are unchanged.
