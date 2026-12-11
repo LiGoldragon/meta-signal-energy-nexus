@@ -35,19 +35,21 @@
 //! `ConfigureRefused` is an enum, `TargetExceedsWeek` and `RuleRefused`, so the
 //! lines that hold a `Set` or a refusal are 0.7.0's.
 //!
+//! 0.10.0 takes signal-energy-nexus 0.11.0, whose recipient is Flow's
+//! `Faculty`, `{ Code energyNexus }`, where it was the three-field address:
+//! every line that holds a reminder is 0.10.0's, and `contract.txt` holds the
+//! identity the import colon on `ethos/signal.ethos` gives. Those lines are
+//! printed by the test itself with `WIRE_FIXTURES_WRITE`.
+//!
 //! The values are built from the types ethos-zero generates. The fixture
 //! lines keep the 0.4.0 names: `Query`, `Response` and `ProgramPath` are the
 //! generated `Input`, `Output` and `Program_Data`; the caller's two integers
 //! and a threshold's percent are the ordinary contract's newtypes
 //! (`ProcessId`, `UserId`, `Left`), each archiving as its content.
 
-use signal::{ByteViewable, Contracted, Restorable, Signal, Signalizable};
 use meta_signal_energy_nexus::*;
+use signal::{ByteViewable, Contracted, Restorable, Signal, Signalizable};
 use std::collections::BTreeMap;
-
-fn topic(text: &str) -> signal_flow::Topic {
-    signal_flow::Topic(text.to_string())
-}
 
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|byte| format!("{byte:02x}")).collect()
@@ -113,7 +115,10 @@ macro_rules! case {
         $wire.binary.push((name.clone(), hex(bytes.bytes())));
         if let Some(held) = $wire.held_binary.get(&name) {
             let restored = Signal::<$type>::from(unhex(held)).restore().unwrap();
-            assert_eq!(restored, value, "the 0.4.0 bytes of {name} restore to the value");
+            assert_eq!(
+                restored, value,
+                "the 0.4.0 bytes of {name} restore to the value"
+            );
         }
         #[cfg(feature = "datom")]
         {
@@ -121,17 +126,19 @@ macro_rules! case {
             $wire.datom.push((name.clone(), text));
             if let Some(held) = $wire.held_datom.get(&name) {
                 let restored: $type = datom_value(held);
-                assert_eq!(restored, value, "the 0.4.0 text of {name} reads as the value");
+                assert_eq!(
+                    restored, value,
+                    "the 0.4.0 text of {name} reads as the value"
+                );
             }
         }
     }};
 }
 
-fn address(aspect: signal_flow::Aspect, model: signal_flow::Model) -> signal_energy_nexus::Address {
-    signal_energy_nexus::Address {
-        aspect,
-        topic: topic("energyNexus"),
-        model,
+fn faculty(role: flow_ethos::Role, word: &str) -> signal_energy_nexus::Faculty {
+    signal_energy_nexus::Faculty {
+        role,
+        domain: flow_ethos::OpenEnum::named(word, ()).unwrap(),
     }
 }
 
@@ -139,10 +146,7 @@ fn reminder(provider: Provider, level: signal_energy_nexus::Level) -> Reminder {
     Reminder {
         provider,
         level,
-        recipient: signal_energy_nexus::Recipient(address(
-            signal_flow::Aspect::Mind,
-            signal_flow::Model::Sol,
-        )),
+        recipient: signal_energy_nexus::Recipient(faculty(flow_ethos::Role::Code, "energyNexus")),
     }
 }
 
@@ -194,8 +198,14 @@ fn sets() -> Vec<(&'static str, Set)> {
     use signal_energy_nexus::Level;
     vec![
         ("Threshold", Set::Threshold(threshold())),
-        ("Reminder", Set::Reminder(reminder(Provider::Codex, Level::Low))),
-        ("RemoveReminder", Set::RemoveReminder(reminder(Provider::Claude, Level::Out))),
+        (
+            "Reminder",
+            Set::Reminder(reminder(Provider::Codex, Level::Low)),
+        ),
+        (
+            "RemoveReminder",
+            Set::RemoveReminder(reminder(Provider::Claude, Level::Out)),
+        ),
         ("RedeemExpiring", Set::RedeemExpiring(Minutes(720))),
         ("RedeemUsedAtLeast", Set::RedeemUsedAtLeast(Percent(90))),
         (
@@ -218,7 +228,10 @@ fn sets() -> Vec<(&'static str, Set)> {
         ("Override", Set::Override(stretch())),
         ("RemoveOverride", Set::RemoveOverride(stretch())),
         ("Baseline", Set::Baseline(Baseline(Percent(20)))),
-        ("TimeZone", Set::TimeZone(TimeZone("America/Mexico_City".to_string()))),
+        (
+            "TimeZone",
+            Set::TimeZone(TimeZone("America/Mexico_City".to_string())),
+        ),
     ]
 }
 
@@ -236,7 +249,12 @@ fn produce(wire: &mut Wire) {
     case!(wire, "Target.Even", Target, Target::Even);
     case!(wire, "Target.SpendBy", Target, target());
     case!(wire, "Threshold", Threshold, threshold());
-    case!(wire, "Reminder", Reminder, reminder(Provider::Codex, Level::Low));
+    case!(
+        wire,
+        "Reminder",
+        Reminder,
+        reminder(Provider::Codex, Level::Low)
+    );
     case!(wire, "Caller", Caller, caller());
     case!(
         wire,
@@ -307,6 +325,7 @@ fn contract() -> Vec<(String, String)> {
     let greeting = Call::greeting();
     let own = Call::contract_digest();
     let other = signal::ContractDigest(own.0 ^ 1);
+    #[cfg_attr(not(feature = "datom"), allow(unused_mut))]
     let mut lines = vec![
         ("ETHOS_BYTES".to_string(), ETHOS.len().to_string()),
         ("ContractDigest".to_string(), own.0.to_string()),
@@ -320,10 +339,12 @@ fn contract() -> Vec<(String, String)> {
         ),
         (
             "Receipt.GreetingRefused.binary".to_string(),
-            hex(Call::receipt(&signal::Handshake { contract_digest: other })
-                .signalize()
-                .unwrap()
-                .bytes()),
+            hex(Call::receipt(&signal::Handshake {
+                contract_digest: other,
+            })
+            .signalize()
+            .unwrap()
+            .bytes()),
         ),
     ];
     #[cfg(feature = "datom")]
@@ -335,7 +356,9 @@ fn contract() -> Vec<(String, String)> {
         ));
         lines.push((
             "Receipt.GreetingRefused.datom".to_string(),
-            datom_text(&Call::receipt(&signal::Handshake { contract_digest: other })),
+            datom_text(&Call::receipt(&signal::Handshake {
+                contract_digest: other,
+            })),
         ));
     }
     lines
@@ -355,12 +378,16 @@ fn differences(name: &str, produced: &[(String, String)]) -> Vec<String> {
         match held.get(key) {
             Some(expected) if expected == value => {}
             Some(expected) => found.push(format!("{name} {key}: 0.4.0 {expected} now {value}")),
-            None => found.push(format!("{name} {key}: not in the 0.4.0 fixture, now {value}")),
+            None => found.push(format!(
+                "{name} {key}: not in the 0.4.0 fixture, now {value}"
+            )),
         }
     }
     for key in held.keys() {
         if !produced.iter().any(|(produced_key, _)| produced_key == key) {
-            found.push(format!("{name} {key}: in the 0.4.0 fixture, not produced now"));
+            found.push(format!(
+                "{name} {key}: in the 0.4.0 fixture, not produced now"
+            ));
         }
     }
     found
@@ -399,7 +426,10 @@ fn the_wire_is_the_0_4_0_wire() {
         .collect::<Vec<_>>();
     for (key, value) in &produced_contract {
         if held_contract.get(key) != Some(value) {
-            found.push(format!("contract.txt {key}: 0.4.0 {:?} now {value}", held_contract.get(key)));
+            found.push(format!(
+                "contract.txt {key}: 0.4.0 {:?} now {value}",
+                held_contract.get(key)
+            ));
         }
     }
     assert!(found.is_empty(), "the wire moved:\n{}", found.join("\n"));

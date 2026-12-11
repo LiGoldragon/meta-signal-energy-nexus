@@ -9,7 +9,7 @@ ResetId reset-a1
 Target.Even Even
 Target.SpendBy SpendBy.{ 48 80 }
 Threshold { Fair 40 }
-Reminder { Codex Low { Mind energyNexus Sol } }
+Reminder { Codex Low { Code energyNexus } }
 Caller { 4242 1001 }
 ProviderTarget { Claude SpendBy.{ 48 80 } }
 Program.Codex Codex
@@ -20,14 +20,14 @@ Set.Threshold Threshold.{ Fair 40 }
 Query.Configure.Threshold Configure.Threshold.{ Fair 40 }
 Call.Threshold { { 4242 1001 } Configure.Threshold.{ Fair 40 } }
 Response.Configured.Threshold Configured.Threshold.{ Fair 40 }
-Set.Reminder Reminder.{ Codex Low { Mind energyNexus Sol } }
-Query.Configure.Reminder Configure.Reminder.{ Codex Low { Mind energyNexus Sol } }
-Call.Reminder { { 4242 1001 } Configure.Reminder.{ Codex Low { Mind energyNexus Sol } } }
-Response.Configured.Reminder Configured.Reminder.{ Codex Low { Mind energyNexus Sol } }
-Set.RemoveReminder RemoveReminder.{ Claude Out { Mind energyNexus Sol } }
-Query.Configure.RemoveReminder Configure.RemoveReminder.{ Claude Out { Mind energyNexus Sol } }
-Call.RemoveReminder { { 4242 1001 } Configure.RemoveReminder.{ Claude Out { Mind energyNexus Sol } } }
-Response.Configured.RemoveReminder Configured.RemoveReminder.{ Claude Out { Mind energyNexus Sol } }
+Set.Reminder Reminder.{ Codex Low { Code energyNexus } }
+Query.Configure.Reminder Configure.Reminder.{ Codex Low { Code energyNexus } }
+Call.Reminder { { 4242 1001 } Configure.Reminder.{ Codex Low { Code energyNexus } } }
+Response.Configured.Reminder Configured.Reminder.{ Codex Low { Code energyNexus } }
+Set.RemoveReminder RemoveReminder.{ Claude Out { Code energyNexus } }
+Query.Configure.RemoveReminder Configure.RemoveReminder.{ Claude Out { Code energyNexus } }
+Call.RemoveReminder { { 4242 1001 } Configure.RemoveReminder.{ Claude Out { Code energyNexus } } }
+Response.Configured.RemoveReminder Configured.RemoveReminder.{ Claude Out { Code energyNexus } }
 Set.RedeemExpiring RedeemExpiring.720
 Query.Configure.RedeemExpiring Configure.RedeemExpiring.720
 Call.RedeemExpiring { { 4242 1001 } Configure.RedeemExpiring.720 }

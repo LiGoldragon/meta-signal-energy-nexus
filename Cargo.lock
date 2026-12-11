@@ -4,9 +4,9 @@ version = 4
 
 [[package]]
 name = "bumpalo"
-version = "3.20.3"
+version = "3.20.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
+checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
 
 [[package]]
 name = "bytecheck"
@@ -28,14 +28,14 @@ checksum = "46d07918caa9eeaaf06b7873925c53a61daac173539b4f7715090745e44e4e69"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
 name = "bytes"
-version = "1.12.1"
+version = "1.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
+checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
 name = "cfg-if"
@@ -45,38 +45,18 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "datom-codec"
-version = "0.33.1"
-source = "git+https://github.com/LiGoldragon/datom-codec?rev=09a0526#09a0526949b043f921b6d3ce115b7f455291f2e2"
+version = "0.40.0"
+source = "git+https://github.com/LiGoldragon/datom-codec?rev=740e59ca7f30ab6faa675537d896fb9a38f46d1c#740e59ca7f30ab6faa675537d896fb9a38f46d1c"
 dependencies = [
- "datom-codec-derive 0.32.3",
- "protos 0.33.0",
+ "datom-codec-derive",
+ "protos",
  "rkyv",
 ]
 
 [[package]]
-name = "datom-codec"
+name = "datom-codec-derive"
 version = "0.35.0"
-source = "git+https://github.com/LiGoldragon/datom-codec?rev=8c83c8ec4072a5d5ade1faca752d5b1c3a277f2f#8c83c8ec4072a5d5ade1faca752d5b1c3a277f2f"
-dependencies = [
- "datom-codec-derive 0.33.0",
- "protos 0.34.2",
- "rkyv",
-]
-
-[[package]]
-name = "datom-codec-derive"
-version = "0.32.3"
-source = "git+https://github.com/LiGoldragon/datom-codec?rev=09a0526#09a0526949b043f921b6d3ce115b7f455291f2e2"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "datom-codec-derive"
-version = "0.33.0"
-source = "git+https://github.com/LiGoldragon/datom-codec?rev=8c83c8ec4072a5d5ade1faca752d5b1c3a277f2f#8c83c8ec4072a5d5ade1faca752d5b1c3a277f2f"
+source = "git+https://github.com/LiGoldragon/datom-codec?rev=740e59ca7f30ab6faa675537d896fb9a38f46d1c#740e59ca7f30ab6faa675537d896fb9a38f46d1c"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -91,54 +71,26 @@ checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
 
 [[package]]
 name = "ethos-zero"
-version = "22.0.0"
-source = "git+https://github.com/LiGoldragon/ethos-zero?rev=1976e45#1976e45fe1edfd5676cb33919dba1ec20c785a02"
+version = "36.0.0"
+source = "git+https://github.com/LiGoldragon/ethos-zero?rev=e6081fccf52a60b8facd8f66b79f733f5e093689#e6081fccf52a60b8facd8f66b79f733f5e093689"
 dependencies = [
- "datom-codec 0.33.1",
+ "datom-codec",
  "prettyplease",
  "proc-macro2",
- "protos 0.33.0",
+ "protos",
  "quote",
  "rkyv",
- "syn 3.0.9",
-]
-
-[[package]]
-name = "ethos-zero"
-version = "28.0.0"
-source = "git+https://github.com/LiGoldragon/ethos-zero?rev=970459d#970459d100ddee5f62a76c05642ecfabefba6329"
-dependencies = [
- "datom-codec 0.33.1",
- "prettyplease",
- "proc-macro2",
- "protos 0.33.0",
- "quote",
- "rkyv",
- "syn 3.0.9",
-]
-
-[[package]]
-name = "ethos-zero"
-version = "32.4.0"
-source = "git+https://github.com/LiGoldragon/ethos-zero?rev=689ad7551f02b832ba7f4cab983f062aad305a39#689ad7551f02b832ba7f4cab983f062aad305a39"
-dependencies = [
- "datom-codec 0.35.0",
- "prettyplease",
- "proc-macro2",
- "protos 0.34.2",
- "quote",
- "rkyv",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
 name = "flow-ethos"
-version = "0.60.0"
-source = "git+https://github.com/LiGoldragon/flow?rev=19f23325c3f6a9a9d85af228b47d2563b073f38f#19f23325c3f6a9a9d85af228b47d2563b073f38f"
+version = "0.62.0"
+source = "git+https://github.com/LiGoldragon/flow?rev=58d9a7aef57b064bfa62de4a36730e0ea57de3dd#58d9a7aef57b064bfa62de4a36730e0ea57de3dd"
 dependencies = [
- "datom-codec 0.35.0",
- "ethos-zero 32.4.0",
- "protos 0.34.2",
+ "datom-codec",
+ "ethos-zero",
+ "protos",
  "rkyv",
 ]
 
@@ -168,9 +120,9 @@ dependencies = [
 
 [[package]]
 name = "hashbrown"
-version = "0.17.1"
+version = "0.17.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
+checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
 
 [[package]]
 name = "indexmap"
@@ -195,15 +147,15 @@ dependencies = [
 
 [[package]]
 name = "meta-signal-energy-nexus"
-version = "0.7.4"
+version = "0.10.0"
 dependencies = [
- "datom-codec 0.35.0",
- "ethos-zero 28.0.0",
- "protos 0.34.2",
+ "datom-codec",
+ "ethos-zero",
+ "flow-ethos",
+ "protos",
  "rkyv",
  "signal",
  "signal-energy-nexus",
- "signal-flow",
 ]
 
 [[package]]
@@ -228,9 +180,9 @@ dependencies = [
 
 [[package]]
 name = "pin-project-lite"
-version = "0.2.17"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "prettyplease"
@@ -239,7 +191,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2bfe0f4c752e450fc2faf62654f1c134747922825d5b04ca717b8874f41a40c0"
 dependencies = [
  "proc-macro2",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -253,16 +205,8 @@ dependencies = [
 
 [[package]]
 name = "protos"
-version = "0.33.0"
-source = "git+https://github.com/LiGoldragon/protos?rev=c93b598#c93b598025984f8a73e70aa18b8e8a6fdfdfdfd8"
-dependencies = [
- "rkyv",
-]
-
-[[package]]
-name = "protos"
-version = "0.34.2"
-source = "git+https://github.com/LiGoldragon/protos?rev=88d3cdb6a59ac7399c81a672e2c469a85e4743cb#88d3cdb6a59ac7399c81a672e2c469a85e4743cb"
+version = "0.37.0"
+source = "git+https://github.com/LiGoldragon/protos?rev=e1d7e966f5c2fbaa62c6fa543f1717f461eaa2a3#e1d7e966f5c2fbaa62c6fa543f1717f461eaa2a3"
 dependencies = [
  "rkyv",
 ]
@@ -284,7 +228,7 @@ checksum = "1c8d9ca532f185d5d4db7a7c9d51420b452168ea1c2b913953281bd6fe1fcbd0"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -341,7 +285,7 @@ checksum = "1c25ef604ac7dd839d44d64648952ea23c97866f124ff671b0ed2cf3ad9bb06e"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -352,25 +296,25 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
 name = "signal"
-version = "11.2.1"
-source = "git+https://github.com/LiGoldragon/signal?rev=da0352941e31ec1f6551332ec2fc4504790ae627#da0352941e31ec1f6551332ec2fc4504790ae627"
+version = "13.0.0"
+source = "git+https://github.com/LiGoldragon/signal?rev=5864ab82392be20e01708a01c92c2e3638c49461#5864ab82392be20e01708a01c92c2e3638c49461"
 dependencies = [
- "datom-codec 0.35.0",
- "ethos-zero 22.0.0",
+ "datom-codec",
+ "ethos-zero",
  "futures-core",
- "protos 0.34.2",
+ "protos",
  "rkyv",
  "thiserror",
 ]
 
 [[package]]
 name = "signal-energy-nexus"
-version = "0.8.1"
-source = "git+https://github.com/LiGoldragon/signal-energy-nexus?rev=3ff43e10a3b60827748c3b66b90d8f0b717a24e2#3ff43e10a3b60827748c3b66b90d8f0b717a24e2"
+version = "0.11.0"
+source = "git+https://github.com/LiGoldragon/signal-energy-nexus?rev=5ab42b288d28db749c1889f9605e3189b6e51247#5ab42b288d28db749c1889f9605e3189b6e51247"
 dependencies = [
- "datom-codec 0.35.0",
- "ethos-zero 28.0.0",
- "protos 0.34.2",
+ "datom-codec",
+ "ethos-zero",
+ "protos",
  "rkyv",
  "signal",
  "signal-flow",
@@ -378,13 +322,13 @@ dependencies = [
 
 [[package]]
 name = "signal-flow"
-version = "0.90.0"
-source = "git+https://github.com/LiGoldragon/flow?rev=19f23325c3f6a9a9d85af228b47d2563b073f38f#19f23325c3f6a9a9d85af228b47d2563b073f38f"
+version = "0.93.0"
+source = "git+https://github.com/LiGoldragon/flow?rev=58d9a7aef57b064bfa62de4a36730e0ea57de3dd#58d9a7aef57b064bfa62de4a36730e0ea57de3dd"
 dependencies = [
- "datom-codec 0.35.0",
- "ethos-zero 32.4.0",
+ "datom-codec",
+ "ethos-zero",
  "flow-ethos",
- "protos 0.34.2",
+ "protos",
  "rkyv",
  "signal",
 ]
@@ -414,9 +358,9 @@ dependencies = [
 
 [[package]]
 name = "syn"
-version = "3.0.9"
+version = "3.0.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
+checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -440,7 +384,7 @@ checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -457,9 +401,9 @@ checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 
 [[package]]
 name = "uuid"
-version = "1.29.1"
+version = "1.29.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4a06f08a856b009bc7bbaf7d3e79808595d032dd19074c0c2ef26e49e03e6bdc"
+checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
 dependencies = [
  "js-sys",
  "wasm-bindgen",
@@ -496,7 +440,7 @@ dependencies = [
  "bumpalo",
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 3.0.10",
  "wasm-bindgen-shared",
 ]
 

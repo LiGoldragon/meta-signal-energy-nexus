@@ -1,5 +1,5 @@
 Signal
-[ signal_energy_nexus:[ Caller Threshold Reminder Minutes Percent ProviderTarget Span Override Baseline TimeZone ] ] ; imports the Energy vocabulary and the ordinary envelope
+[ :signal_energy_nexus:[ Caller Threshold Reminder Minutes Percent ProviderTarget Span Override Baseline TimeZone ] ] ; imports the Energy vocabulary and the ordinary envelope
 [ Configure.Set ]                                           ; the meta input
 [ Configured.Set                                            ; meta outputs
   ConfigureRefused ]                                        ; any setting's refusal

@@ -1,5 +1,13 @@
 # Upgrades
 
+## 0.10.0 — signal-energy-nexus 0.11.0: a recipient is Flow's Faculty; Flow's train
+
+Pins signal-energy-nexus 0.11.0, whose `Recipient` is Flow's `Faculty`, `{ Role Domain }`, where it was the three-field address. This contract's own types are unchanged, but `Set.Reminder` and `Set.RemoveReminder` carry a `Reminder`, and so does every output that echoes one (`Configured.Set`), so the wire changes with it: a reminder's datom text is `Configure.Reminder.{ Codex Low { Code energyNexus } }`, where it was `{ Mind energyNexus Sol }`, and its archive is the faculty's. The lines of `tests/fixtures/` that hold a reminder are new, printed by `tests/wire_fixtures.rs` with `WIRE_FIXTURES_WRITE`. A word a Nexus minted is written with a lowercase initial; a fixed word (`Code`, `System`) keeps its spelling.
+
+The contract digest moves, `2349818453809797521` to `1403512589765253583`, so a 0.7.4 peer is refused at its greeting: `ethos/signal.ethos` takes the leading colon on its crate import, `:signal_energy_nexus:[ ... ]`, which changes the text the digest covers. Signal 13 writes a refused greeting's receipt as `ContractMismatch.<digest>`, its native refusal.
+
+The pins are Flow's train: signal 13.0.0 (`5864ab82392be20e01708a01c92c2e3638c49461`), datom-codec 0.40.0 (`740e59ca7f30ab6faa675537d896fb9a38f46d1c`), protos 0.37.0 (`e1d7e966f5c2fbaa62c6fa543f1717f461eaa2a3`) and ethos-zero 36.0.0 (`e6081fccf52a60b8facd8f66b79f733f5e093689`); the generated Rust derives `Compositional`. The dev-dependency `signal-flow` is replaced by `flow-ethos` (Flow 0.99.0, `58d9a7aef57b064bfa62de4a36730e0ea57de3dd`), for the `Role` and `Domain` a test builds a faculty from. signal-energy-nexus 0.11.0 is pinned at its published revision, `5ab42b288d28db749c1889f9605e3189b6e51247`.
+
 ## 0.7.4 — 0.7.3 is held off main
 
 0.7.3, the pin of signal-energy-nexus 0.9.0 (guuc 234), waits on his review on the branch `guuc-held-08ec3a`, and main takes it back: this contract is 0.7.2's, pinning signal-energy-nexus 0.8.1 (`3ff43e1`), under a new number. If 234 goes ahead, the branch is folded back.
