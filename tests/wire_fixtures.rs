@@ -222,7 +222,7 @@ fn sets() -> Vec<(&'static str, Set)> {
                 path: path(),
             }),
         ),
-        ("Credentials", Set::Credentials(path())),
+        ("Credentials", Set::Credentials(ClaudeCredentials(path().0))),
         ("Span", Set::Span(span())),
         ("RemoveSpan", Set::RemoveSpan(span())),
         ("Override", Set::Override(stretch())),
@@ -269,6 +269,13 @@ fn produce(wire: &mut Wire) {
         case!(wire, format!("Program.{program:?}"), Program, program);
     }
     case!(wire, "Path", Path, path());
+    case!(wire, "CodexProgram", CodexProgram, CodexProgram(path().0));
+    case!(
+        wire,
+        "ClaudeCredentials",
+        ClaudeCredentials,
+        ClaudeCredentials(path().0)
+    );
     case!(
         wire,
         "ProgramPath",

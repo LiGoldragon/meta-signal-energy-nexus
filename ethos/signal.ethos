@@ -6,6 +6,8 @@ Signal
 [ Call.{ Caller Input }                                     ; carries the peer caller and the meta input
   ConfigureRefused.[ TargetExceedsWeek.ProviderTarget       ; a target of more hours than the provider's Week window lasts
                      RuleRefused.String ]                   ; any other rule a setting breaks, in words
+  CodexProgram.String                                       ; the executable path an app-server call carries
+  ClaudeCredentials.String                                 ; the credentials file path a Claude usage call carries
   Set.[ Threshold.Threshold                                 ; one configurable value per variant
         Reminder.Reminder
         RemoveReminder.Reminder
@@ -13,7 +15,7 @@ Signal
         RedeemUsedAtLeast.Percent
         Target.ProviderTarget                               ; one provider target, a SpendBy counted in hours before the window resets, for its Week and FableWeek windows
         Program.{ Program.[ Codex Flow ] Path.String }      ; one configured external program
-        Credentials.Path
+        Credentials.ClaudeCredentials
         Span                                                ; one span of the schedule, added
         RemoveSpan.Span
         Override                                            ; one stretch of time, set over the schedule

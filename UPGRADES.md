@@ -1,5 +1,9 @@
 # Upgrades
 
+## 0.11.0 — Paths for Energy's provider emissions
+
+The meta contract defines `CodexProgram` and `ClaudeCredentials` as distinct path types, shared by the Nexus Memory and the emissions that need them. `Configure.Credentials.<path>` carries `ClaudeCredentials`; `Configure.Program.{ Codex <path> }` keeps its existing text and bytes. Energy applies both settings on its meta socket. Existing values keep their text and archive shapes, but the new Ethos moves the greeting digest.
+
 ## 0.10.0 — signal-energy-nexus 0.11.0: a recipient is Flow's Faculty; Flow's train
 
 Pins signal-energy-nexus 0.11.0, whose `Recipient` is Flow's `Faculty`, `{ Role Domain }`, where it was the three-field address. This contract's own types are unchanged, but `Set.Reminder` and `Set.RemoveReminder` carry a `Reminder`, and so does every output that echoes one (`Configured.Set`), so the wire changes with it: a reminder's datom text is `Configure.Reminder.{ Codex Low { Code energyNexus } }`, where it was `{ Mind energyNexus Sol }`, and its archive is the faculty's. The lines of `tests/fixtures/` that hold a reminder are new, printed by `tests/wire_fixtures.rs` with `WIRE_FIXTURES_WRITE`. A word a Nexus minted is written with a lowercase initial; a fixed word (`Code`, `System`) keeps its spelling.
