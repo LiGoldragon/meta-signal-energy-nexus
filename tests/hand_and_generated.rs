@@ -16,6 +16,7 @@
 //! the ones 0.6.0 leaves as they were.
 
 use signal::Contracted;
+use signal_energy_nexus::{ClaudeCredentials, CodexProgram};
 use std::fmt::Debug;
 
 #[allow(non_camel_case_types, dead_code)]
@@ -177,7 +178,7 @@ macro_rules! prove {
 }
 
 #[test]
-fn every_hand_type_archives_as_its_generated_type() {
+fn the_hand_caller_and_path_archive_as_their_current_types() {
     let mut proof = Proof {
         differences: Vec::new(),
         cases: 0,
@@ -193,26 +194,8 @@ fn every_hand_type_archives_as_its_generated_type() {
         generated::Caller,
         caller.clone()
     );
-    for program in [hand::Program::Codex, hand::Program::Flow] {
-        prove!(
-            proof,
-            format!("Program.{program:?}"),
-            hand::Program,
-            generated::Program,
-            program.clone()
-        );
-        prove!(
-            proof,
-            format!("ProgramPath→Program_Data.{program:?}"),
-            hand::ProgramPath,
-            generated::Program_Data,
-            hand::ProgramPath {
-                program,
-                path: path()
-            }
-        );
-    }
-    prove!(proof, "Path", hand::Path, generated::Path, path());
+    prove!(proof, "Path → CodexProgram", hand::Path, CodexProgram, path());
+    prove!(proof, "Path → ClaudeCredentials", hand::Path, ClaudeCredentials, path());
     assert!(
         proof.differences.is_empty(),
         "{} of {} cases differ:\n{}",

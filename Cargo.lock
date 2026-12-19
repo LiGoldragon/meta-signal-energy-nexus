@@ -147,7 +147,7 @@ dependencies = [
 
 [[package]]
 name = "meta-signal-energy-nexus"
-version = "0.11.0"
+version = "0.11.1"
 dependencies = [
  "datom-codec",
  "ethos-zero",
@@ -309,8 +309,8 @@ dependencies = [
 
 [[package]]
 name = "signal-energy-nexus"
-version = "0.11.0"
-source = "git+https://github.com/LiGoldragon/signal-energy-nexus?rev=5ab42b288d28db749c1889f9605e3189b6e51247#5ab42b288d28db749c1889f9605e3189b6e51247"
+version = "0.11.1"
+source = "git+https://github.com/LiGoldragon/signal-energy-nexus?rev=5d857d6cd1bb23dd1724e5f82ab956bf6c3fef84#5d857d6cd1bb23dd1724e5f82ab956bf6c3fef84"
 dependencies = [
  "datom-codec",
  "ethos-zero",

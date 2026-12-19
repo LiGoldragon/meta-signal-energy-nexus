@@ -39,13 +39,12 @@ mod tests {
         assert_eq!(restored, value);
     }
 
-    /// The provider polling interval is gone: Energy reads on events, so no
-    /// setting names an interval.
     #[cfg(feature = "datom")]
     #[test]
-    fn a_polling_interval_no_longer_reads() {
+    fn the_meta_reader_accepts_current_settings() {
         use datom_codec::{Actualizing, Budget, Potential};
         use protos::ReaderBudget;
+        use signal_energy_nexus::CodexProgram;
         let read = |text: &str| {
             let mut budget = Budget {
                 remaining: 256,
@@ -60,5 +59,11 @@ mod tests {
             read("Configure.RedeemExpiring.720").unwrap(),
             Input::Configure(Set::RedeemExpiring(Minutes(720)))
         );
+        assert_eq!(
+            read("Configure.CodexProgram./fixture/bin/codex").unwrap(),
+            Input::Configure(Set::CodexProgram(CodexProgram("/fixture/bin/codex".into())))
+        );
+        assert!(read("Configure.Program.{ Codex /fixture/bin/codex }").is_err());
+        assert!(read("Configure.Program.{ Flow /fixture/bin/flow }").is_err());
     }
 }

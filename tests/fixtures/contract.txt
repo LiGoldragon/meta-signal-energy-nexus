@@ -1,8 +1,8 @@
-ETHOS_BYTES 1973
-ContractDigest 5160731260430963121
-Handshake.binary b1d13d17bd999e47
-Receipt.Greeted.binary 00b1d13d17bd999e47
-Receipt.GreetingRefused.binary 01b1d13d17bd999e47
-Handshake.datom { 5160731260430963121 }
-Receipt.Greeted.datom Greeted.5160731260430963121
-Receipt.GreetingRefused.datom ContractMismatch.5160731260430963121
+ETHOS_BYTES 1800
+ContractDigest -1404565692324348024
+Handshake.binary 887f4ecdf1fa81ec
+Receipt.Greeted.binary 00887f4ecdf1fa81ec
+Receipt.GreetingRefused.binary 01887f4ecdf1fa81ec
+Handshake.datom { -1404565692324348024 }
+Receipt.Greeted.datom Greeted.-1404565692324348024
+Receipt.GreetingRefused.datom ContractMismatch.-1404565692324348024

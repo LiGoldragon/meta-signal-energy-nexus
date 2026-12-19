@@ -1,5 +1,12 @@
 # Upgrades
 
+## 0.11.1 — Configure the typed Codex program
+
+`Configure.CodexProgram.<path>` replaces `Configure.Program.{ Codex <path> }`.
+The untyped `Path` and the unused Flow choice are gone.
+`Configure.Credentials.<path>` is unchanged. Meta imports both types from the
+ordinary contract. The meta greeting changes; update the daemon and clients together.
+
 ## 0.11.0 — Paths for Energy's provider emissions
 
 The meta contract defines `CodexProgram` and `ClaudeCredentials` as distinct path types, shared by the Nexus Memory and the emissions that need them. `Configure.Credentials.<path>` carries `ClaudeCredentials`; `Configure.Program.{ Codex <path> }` keeps its existing text and bytes. Energy applies both settings on its meta socket. Existing values keep their text and archive shapes, but the new Ethos moves the greeting digest.

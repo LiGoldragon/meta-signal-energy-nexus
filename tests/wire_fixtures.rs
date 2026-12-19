@@ -41,14 +41,17 @@
 //! identity the import colon on `ethos/signal.ethos` gives. Those lines are
 //! printed by the test itself with `WIRE_FIXTURES_WRITE`.
 //!
-//! The values are built from the types ethos-zero generates. The fixture
-//! lines keep the 0.4.0 names: `Query`, `Response` and `ProgramPath` are the
-//! generated `Input`, `Output` and `Program_Data`; the caller's two integers
+//! 0.11.1 replaces the tagged Program path with the ordinary contract's bare
+//! CodexProgram. The Credentials wire remains the same.
+//!
+//! The fixture lines keep the 0.4.0 envelope names: `Query` and `Response`
+//! are the generated `Input` and `Output`; the caller's two integers
 //! and a threshold's percent are the ordinary contract's newtypes
 //! (`ProcessId`, `UserId`, `Left`), each archiving as its content.
 
 use meta_signal_energy_nexus::*;
 use signal::{ByteViewable, Contracted, Restorable, Signal, Signalizable};
+use signal_energy_nexus::{ClaudeCredentials, CodexProgram};
 use std::collections::BTreeMap;
 
 fn hex(bytes: &[u8]) -> String {
@@ -190,8 +193,12 @@ fn stretch() -> Override {
     }
 }
 
-fn path() -> Path {
-    Path("/home/li/.codex/auth.json".to_string())
+fn codex_program() -> CodexProgram {
+    CodexProgram("/fixture/bin/codex".to_string())
+}
+
+fn credentials() -> ClaudeCredentials {
+    ClaudeCredentials("/home/li/.codex/auth.json".to_string())
 }
 
 fn sets() -> Vec<(&'static str, Set)> {
@@ -215,14 +222,8 @@ fn sets() -> Vec<(&'static str, Set)> {
                 target: Target::Even,
             }),
         ),
-        (
-            "Program",
-            Set::Program(Program_Data {
-                program: Program::Flow,
-                path: path(),
-            }),
-        ),
-        ("Credentials", Set::Credentials(ClaudeCredentials(path().0))),
+        ("CodexProgram", Set::CodexProgram(codex_program())),
+        ("Credentials", Set::Credentials(credentials())),
         ("Span", Set::Span(span())),
         ("RemoveSpan", Set::RemoveSpan(span())),
         ("Override", Set::Override(stretch())),
@@ -265,25 +266,12 @@ fn produce(wire: &mut Wire) {
             target: target()
         }
     );
-    for program in [Program::Codex, Program::Flow] {
-        case!(wire, format!("Program.{program:?}"), Program, program);
-    }
-    case!(wire, "Path", Path, path());
-    case!(wire, "CodexProgram", CodexProgram, CodexProgram(path().0));
+    case!(wire, "CodexProgram", CodexProgram, codex_program());
     case!(
         wire,
         "ClaudeCredentials",
         ClaudeCredentials,
-        ClaudeCredentials(path().0)
-    );
-    case!(
-        wire,
-        "ProgramPath",
-        Program_Data,
-        Program_Data {
-            program: Program::Codex,
-            path: path()
-        }
+        credentials()
     );
     for (variant, set) in sets() {
         case!(wire, format!("Set.{variant}"), Set, set.clone());
@@ -401,7 +389,7 @@ fn differences(name: &str, produced: &[(String, String)]) -> Vec<String> {
 }
 
 #[test]
-fn the_wire_is_the_0_4_0_wire() {
+fn the_meta_wire_matches_its_committed_fixtures() {
     let writing = std::env::var("WIRE_FIXTURES_WRITE").ok();
     let mut wire = Wire {
         held_binary: BTreeMap::new(),
