@@ -1,53 +1,12 @@
-//! The wire of this contract, held against fixtures made by the 0.4.0
-//! revision (9f37cb7, on signal 10.3.0, signal-energy-nexus 97741d2 and
-//! signal-flow 57 at 3d0a4cd).
+//! The wire of this contract, held against its committed fixtures.
 //!
 //! Each fixture line is `Name value`. `binary.txt` holds the rkyv archive of
 //! one value of every wire type, in hex; `datom.txt` holds its datom text
 //! (read only with the `datom` feature); `contract.txt` holds the contract
 //! identity the crate exposes: the digest of its authored Ethos source and the
-//! greeting and receipt that carry it.
-//!
-//! The fixtures were produced by running this file at 9f37cb7 with
-//! `WIRE_FIXTURES_WRITE=<directory>`; the one line that differs there is
-//! `topic`, which at 9f37cb7 builds the alias `Topic = String` and here builds
-//! the `Topic` newtype. A change to a byte, a text or a digest fails the test
-//! naming the line.
-//!
-//! `contract.txt` is the identity of the generated contract: its Ethos text
-//! had to change (ethos-zero 28 refuses the 0.5.0 text), so its digest and
-//! the greeting that carries it moved; `binary.txt` and `datom.txt` are the
-//! 0.4.0 fixtures, unchanged. `hand_and_generated.rs` holds the 0.5.0 digest.
-//!
-//! 0.6.0 adds the schedule's settings to `Set` (`Span`, `RemoveSpan`,
-//! `Override`, `RemoveOverride`, `Baseline`, `TimeZone`), which grows every
-//! `Set` archive to the size of `Span`, and lets `Target.SpendBy` carry a
-//! percent. So every line that holds a `Set` or a `Target` is 0.6.0's, and
-//! each new setting has lines of its own; every other line is the 0.4.0 line.
-//!
-//! 0.7.0 makes `Target.SpendBy` carry hours before the window resets in place
-//! of an instant (signal-energy-nexus 0.7.0), so the lines that hold a
-//! `SpendBy` hold 48 hours, and `contract.txt` holds the identity the changed
-//! comment on the `Target` setting gives.
-//!
-//! The 0.7.0 target governs the Week and FableWeek windows: `Set.WindowTarget`
-//! is gone (every `Set` variant after it moves down one tag), and
-//! `ConfigureRefused` is an enum, `TargetExceedsWeek` and `RuleRefused`, so the
-//! lines that hold a `Set` or a refusal are 0.7.0's.
-//!
-//! 0.10.0 takes signal-energy-nexus 0.11.0, whose recipient is Flow's
-//! `Faculty`, `{ Code energyNexus }`, where it was the three-field address:
-//! every line that holds a reminder is 0.10.0's, and `contract.txt` holds the
-//! identity the import colon on `ethos/signal.ethos` gives. Those lines are
-//! printed by the test itself with `WIRE_FIXTURES_WRITE`.
-//!
-//! 0.11.1 replaces the tagged Program path with the ordinary contract's bare
-//! CodexProgram. The Credentials wire remains the same.
-//!
-//! The fixture lines keep the 0.4.0 envelope names: `Query` and `Response`
-//! are the generated `Input` and `Output`; the caller's two integers
-//! and a threshold's percent are the ordinary contract's newtypes
-//! (`ProcessId`, `UserId`, `Left`), each archiving as its content.
+//! greeting and receipt that carry it. A change to a byte, a text or a digest
+//! fails the test naming the line. The fixtures are printed by this file,
+//! run with `WIRE_FIXTURES_WRITE=<directory>`.
 
 use meta_signal_energy_nexus::*;
 use signal::{ByteViewable, Contracted, Restorable, Signal, Signalizable};
@@ -120,7 +79,7 @@ macro_rules! case {
             let restored = Signal::<$type>::from(unhex(held)).restore().unwrap();
             assert_eq!(
                 restored, value,
-                "the 0.4.0 bytes of {name} restore to the value"
+                "the held bytes of {name} restore to the value"
             );
         }
         #[cfg(feature = "datom")]
@@ -131,7 +90,7 @@ macro_rules! case {
                 let restored: $type = datom_value(held);
                 assert_eq!(
                     restored, value,
-                    "the 0.4.0 text of {name} reads as the value"
+                    "the held text of {name} reads as the value"
                 );
             }
         }
@@ -267,12 +226,7 @@ fn produce(wire: &mut Wire) {
         }
     );
     case!(wire, "CodexProgram", CodexProgram, codex_program());
-    case!(
-        wire,
-        "ClaudeCredentials",
-        ClaudeCredentials,
-        credentials()
-    );
+    case!(wire, "ClaudeCredentials", ClaudeCredentials, credentials());
     for (variant, set) in sets() {
         case!(wire, format!("Set.{variant}"), Set, set.clone());
         case!(
@@ -372,17 +326,13 @@ fn differences(name: &str, produced: &[(String, String)]) -> Vec<String> {
     for (key, value) in produced {
         match held.get(key) {
             Some(expected) if expected == value => {}
-            Some(expected) => found.push(format!("{name} {key}: 0.4.0 {expected} now {value}")),
-            None => found.push(format!(
-                "{name} {key}: not in the 0.4.0 fixture, now {value}"
-            )),
+            Some(expected) => found.push(format!("{name} {key}: held {expected} now {value}")),
+            None => found.push(format!("{name} {key}: not in the fixture, now {value}")),
         }
     }
     for key in held.keys() {
         if !produced.iter().any(|(produced_key, _)| produced_key == key) {
-            found.push(format!(
-                "{name} {key}: in the 0.4.0 fixture, not produced now"
-            ));
+            found.push(format!("{name} {key}: in the fixture, not produced now"));
         }
     }
     found
@@ -422,7 +372,7 @@ fn the_meta_wire_matches_its_committed_fixtures() {
     for (key, value) in &produced_contract {
         if held_contract.get(key) != Some(value) {
             found.push(format!(
-                "contract.txt {key}: 0.4.0 {:?} now {value}",
+                "contract.txt {key}: held {:?} now {value}",
                 held_contract.get(key)
             ));
         }

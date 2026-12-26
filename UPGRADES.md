@@ -1,5 +1,11 @@
 # Upgrades
 
+## 0.12.0 — signal-energy-nexus 0.12.0
+
+Pins the ordinary contract's 0.12.0. This contract's own wire, text and
+digest do not change. The test of the contract written by hand in 0.5.0 is
+gone, with its fixture.
+
 ## 0.11.1 — Configure the typed Codex program
 
 `Configure.CodexProgram.<path>` replaces `Configure.Program.{ Codex <path> }`.

@@ -531,7 +531,7 @@ rec {
       };
       "meta-signal-energy-nexus" = rec {
         crateName = "meta-signal-energy-nexus";
-        version = "0.11.1";
+        version = "0.12.0";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "meta_signal_energy_nexus";
@@ -1032,13 +1032,13 @@ rec {
       };
       "signal-energy-nexus" = rec {
         crateName = "signal-energy-nexus";
-        version = "0.11.1";
+        version = "0.12.0";
         edition = "2021";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal-energy-nexus";
-          rev = "5d857d6cd1bb23dd1724e5f82ab956bf6c3fef84";
-          sha256 = "0lcv4kzz6qn196cvdph69m8hknkvc5b6xm447hsdg55mgsaxz7q1";
+          rev = "ffdee71069395d8fd00577e5a7caa23b4516f67e";
+          sha256 = "15h5lr6dans3wm7xyph0jfmnf74y47pdfhq8s59jlh8z8j2d8f9g";
         };
         libName = "signal_energy_nexus";
         dependencies = [
